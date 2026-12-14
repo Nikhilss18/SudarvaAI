@@ -1,0 +1,12 @@
+metric,value
+total_templates,27
+valid_templates,27
+invalid_templates,0
+duplicate_templates,0
+template_coverage,100.0
+quality_score,100.0
+status,PASSED
+all_templates_valid,True
+no_duplicate_templates,True
+sentiment_handling,True
+priority_handling,True

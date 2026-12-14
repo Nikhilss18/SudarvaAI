@@ -1,0 +1,14 @@
+﻿fastapi
+uvicorn[standard]
+pydantic
+numpy
+pandas
+scikit-learn
+joblib
+vaderSentiment
+streamlit
+plotly
+datasets
+matplotlib
+seaborn
+pytest

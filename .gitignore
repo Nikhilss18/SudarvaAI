@@ -1,0 +1,23 @@
+﻿.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Local databases
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Backup models
+models/*backup*
+models/*before_stopword_fix*
+
+# Editor files
+.vscode/
+.idea/
+
+# Downloaded training dataset
+data/*.csv
