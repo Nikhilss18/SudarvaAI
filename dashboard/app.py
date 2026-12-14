@@ -23,6 +23,144 @@ st.set_page_config(
     layout="wide"
 )
 
+# ============================================================
+# SUDARVA AI — PREMIUM DARK THEME
+# ============================================================
+
+st.markdown("""
+<style>
+
+/* Main application */
+.stApp {
+    background: #0b1020;
+    color: #e5e7eb;
+}
+
+/* Main content width and spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #263248;
+}
+
+[data-testid="stSidebar"] h2 {
+    color: #f8fafc;
+    font-weight: 700;
+}
+
+/* Main headings */
+h1, h2, h3 {
+    color: #f8fafc !important;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 2.5rem !important;
+    font-weight: 800 !important;
+}
+
+h2 {
+    font-size: 1.65rem !important;
+    font-weight: 700 !important;
+}
+
+/* Captions */
+.stCaption, [data-testid="stCaptionContainer"] {
+    color: #94a3b8 !important;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #172238, #111827);
+    border: 1px solid #293750;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #a5b4fc !important;
+    font-size: 0.9rem;
+}
+
+[data-testid="stMetricValue"] {
+    color: #f8fafc !important;
+    font-size: 2rem;
+    font-weight: 750;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(90deg, #4f46e5, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    border: 1px solid #818cf8;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Input fields */
+.stTextInput input,
+.stSelectbox div[data-baseweb="select"] > div {
+    background: #172238;
+    border-color: #334155;
+    border-radius: 9px;
+    color: #f8fafc;
+}
+
+/* Charts and dataframes */
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"] {
+    background: #111827;
+    border: 1px solid #263248;
+    border-radius: 14px;
+    padding: 10px;
+}
+
+/* Expanders */
+[data-testid="stExpander"] {
+    background: #111827;
+    border: 1px solid #293750;
+    border-radius: 12px;
+}
+
+/* Dividers */
+hr {
+    border-color: #263248 !important;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Hide default Streamlit decoration */
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 
 # ============================================================
 # LOAD TICKETS
@@ -41,29 +179,52 @@ def load_tickets():
         )
 
 
+
 # ============================================================
-# HEADER
+# PREMIUM DASHBOARD HEADER
 # ============================================================
 
-st.title("🎯 SUDARVA AI")
-st.caption("AI-Powered Customer Intelligence Platform")
-st.markdown(
-    "**Precision in every conversation. "
-    "Intelligence in every decision.**"
-)
+header_col1, header_col2 = st.columns([4, 1])
 
-if st.button("🔄 Refresh Dashboard"):
-    st.cache_data.clear()
-    st.rerun()
+with header_col1:
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #172554, #312e81, #172554);
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid #4338ca;
+        margin-bottom: 20px;
+    ">
+        <div style="font-size: 13px; color: #a5b4fc;
+                    letter-spacing: 2px; font-weight: 700;">
+            AI CUSTOMER INTELLIGENCE
+        </div>
+        <h1 style="margin: 8px 0; color: white !important;">
+            🎯 SUDARVA AI
+        </h1>
+        <p style="color: #c7d2fe; font-size: 16px; margin-bottom: 0;">
+            Precision in every conversation.
+            Intelligence in every decision.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
+with header_col2:
+    st.write("")
+    st.write("")
+    if st.button("↻ Refresh", use_container_width=True):
+        st.cache_data.clear()
+        st.rerun()
+
+# ============================================================
+# LOAD TICKETS
+# ============================================================
 
 df = load_tickets()
 
 if df.empty:
     st.info("No tickets found. Submit a ticket through the API first.")
     st.stop()
-
-
 # ============================================================
 # DATA PREPARATION
 # ============================================================
