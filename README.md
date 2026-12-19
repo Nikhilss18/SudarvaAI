@@ -26,6 +26,16 @@ It combines machine learning, sentiment analysis, priority detection, ticket sum
 
 ---
 
+## Application Screenshots
+
+### Customer Support Dashboard
+
+![SudarvaAI Dashboard](docs/images/dashboard-overview.png)
+
+### Model and Response Intelligence
+
+![SudarvaAI Model Intelligence](docs/images/model-response-intelligence.png)
+
 ## System Architecture
 
 ```mermaid
